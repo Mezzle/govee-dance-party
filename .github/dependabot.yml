@@ -1,0 +1,18 @@
+# Dependabot: weekly version updates, minor and patch grouped per ecosystem,
+# majors one PR each, 7-day cooldown. Security updates are enabled in settings.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "thursday"
+      time: "04:00"
+      timezone: "Europe/London"
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
