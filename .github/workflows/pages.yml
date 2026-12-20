@@ -44,7 +44,7 @@ jobs:
           gh release download "$RELEASE_TAG" --dir release-assets --pattern '*.bin' --pattern '*.fap'
           python tools/prepare_pages.py release-assets _site "$RELEASE_TAG"
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - uses: actions/deploy-pages@v4
