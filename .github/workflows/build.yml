@@ -47,7 +47,7 @@ jobs:
         run: |
           mkdir -p out
           cp dist/govee_party.fap "out/govee_party-${{ matrix.name }}.fap"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flipper-${{ matrix.name }}
           path: out/*.fap
@@ -73,7 +73,7 @@ jobs:
           arduino-cli compile --fqbn "esp32:esp32:${{ matrix.board }}" --warnings default --export-binaries esp32/govee_party_esp32
           mkdir -p out
           cp "esp32/govee_party_esp32/build/esp32.esp32.${{ matrix.board }}/govee_party_esp32.ino.merged.bin" "out/govee_party-${{ matrix.board }}.bin"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: esp32-${{ matrix.board }}
           path: out/*.bin
